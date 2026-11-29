@@ -15,6 +15,11 @@ Not three agents. Not three integrations bolted together. One process, one memor
 
 This is a write-up of how that works, what it costs to run, and the things that broke along the way. Most of the value here is in the failure modes, so if you are building something similar, skip to "What broke."
 
+<figure>
+  <img src="/assets/images2/hermes-three-doors.svg" alt="Diagram: one Hermes agent core connected to three doors — Telegram as control plane, Discord as community surface, GitHub for research and code — with a cron scheduler feeding the same core">
+  <figcaption>One process, one memory, three output contracts. The cron scheduler wakes the same agent that answers in chat.</figcaption>
+</figure>
+
 ## The setup in one paragraph
 
 [Hermes Agent](https://hermes-agent.nousresearch.com) runs in a Docker container on a small VPS. It holds a long-lived gateway process that connects to messaging platforms, a cron scheduler that wakes it up on a timetable, and a directory of state — config, credentials, memories, skills, conversation history, and output archives. Everything durable lives in one mounted path. If I back that up, I have backed up the agent.
@@ -26,6 +31,11 @@ The three "doors" are just transports. The interesting part is that each door de
 Telegram is where I run the machine. It is my private DM with the agent — the equivalent of a root shell I can reach from my phone.
 
 The workflow is dead simple: I type what I want, in natural language, and it happens. "What is my disk usage." "Restart the gateway." "Draft an email to the course list about X." "Why did the cron job fail."
+
+<figure>
+  <img src="/assets/images2/hermes-control-plane.svg" alt="Diagram: a command flows from Telegram through the gateway and guardrails into the agent loop and tool surface, with a dashed approval path looping back to the user, and a cron scheduler feeding the same agent loop">
+  <figcaption>The control path. Note the dashed line: that is the seatbelt. Dangerous operations stop at the guardrail and wait for a human.</figcaption>
+</figure>
 
 What makes this genuinely useful rather than a novelty:
 
@@ -97,6 +107,28 @@ Two follow-on lessons from that afternoon:
 **A single stray config line can break it.** `git config --global credential.helper ""` — which I had set while "cleaning up" — silently reset the credential helper chain and broke private repo access, while public repos kept working and made it look fine. If private clone fails with `could not read Username`, check for an empty `credential.helper` entry before anything else.
 
 **Scope your token down.** My first token came back with scopes including `admin:enterprise`, `admin:org`, `admin:public_key`, and `admin:ssh_signing_key`. That is not "access to my repos," that is "permanent ability to add SSH keys to my account." For an agent running unattended on a schedule, that is a bad trade. You want `repo`, and `workflow` only if it needs to touch Actions. Nothing else.
+
+## The harness is the product
+
+A detail worth naming explicitly, because it is where most teams underinvest: almost none of what makes this work is the model.
+
+The model is one component inside a loop. Everything that determines whether the thing is reliable is the scaffolding around it — which is what people mean by the *harness*.
+
+<figure>
+  <img src="/assets/images2/hermes-harness.svg" alt="Diagram: six harness layers — guardrails, context, tools, agent loop with the model as a small swappable chip, scheduler, and persistence">
+  <figcaption>Six layers. The model sits inside layer 04 and is the only part you can swap with a config change.</figcaption>
+</figure>
+
+Read it top to bottom:
+
+- **Guardrails** decide what the agent is not allowed to do without me. This layer earns its keep the first time it blocks something.
+- **Context** is what the agent knows before it starts working: skills written as markdown procedures, persistent memory, session history, project files. This is where almost all reliability is won or lost.
+- **Tools** are the hands — shell, files, web, GitHub.
+- **The agent loop** is the only place the model appears. Plan, call a tool, observe, repeat.
+- **Scheduler** turns a conversational agent into an operator that acts when nobody is watching.
+- **Persistence** is the boring layer that makes everything else durable: one mounted directory holding config, credentials, memories, skills, cron definitions and archives.
+
+The practical consequence: I have swapped models twice on this setup without touching any other layer. If your agent's behaviour is spread across prompt strings, glue code and provider-specific calls, that swap is a rewrite. If it lives in the harness, it is a config change.
 
 ## The blog workflow: closing the loop
 

@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" width="960" height="460" role="img" aria-label="One agent, three doors: Telegram, Discord and GitHub all connect to a single Hermes agent core, with a cron scheduler feeding it">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#94a3b8"/>
+    </marker>
+    <style>
+      .box   { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.5; }
+      .core  { fill: #0f172a; stroke: #0f172a; stroke-width: 1.5; }
+      .lbl   { font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 600; fill: #0f172a; }
+      .lbl-inv { font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 600; fill: #ffffff; }
+      .sub   { font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 400; fill: #64748b; }
+      .sub-inv { font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 400; fill: #94a3b8; }
+      .title { font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 16px; font-weight: 600; fill: #0f172a; }
+      .flow  { stroke: #94a3b8; stroke-width: 1.5; fill: none; marker-end: url(#arrow); }
+      .flow-bi { stroke: #94a3b8; stroke-width: 1.5; fill: none; marker-end: url(#arrow); marker-start: url(#arrow); }
+    </style>
+  </defs>
+
+  <rect width="960" height="460" fill="#ffffff"/>
+  <text x="500" y="34" text-anchor="middle" class="title">One agent core, three doors</text>
+
+  <!-- Telegram -->
+  <rect class="box" x="50" y="62" width="212" height="82" rx="10"/>
+  <circle cx="72" cy="88" r="5" fill="#229ED9"/>
+  <text x="88" y="93" class="lbl">Telegram</text>
+  <text x="68" y="114" class="sub">Control plane</text>
+  <text x="68" y="130" class="sub">operator commands, approvals</text>
+
+  <!-- Discord -->
+  <rect class="box" x="50" y="202" width="212" height="82" rx="10"/>
+  <circle cx="72" cy="228" r="5" fill="#5865F2"/>
+  <text x="88" y="233" class="lbl">Discord</text>
+  <text x="68" y="254" class="sub">Community surface</text>
+  <text x="68" y="270" class="sub">weekly digest, no internals</text>
+
+  <!-- GitHub -->
+  <rect class="box" x="50" y="342" width="212" height="82" rx="10"/>
+  <circle cx="72" cy="368" r="5" fill="#24292f"/>
+  <text x="88" y="373" class="lbl">GitHub</text>
+  <text x="68" y="394" class="sub">Research and code</text>
+  <text x="68" y="410" class="sub">archive dedup, branches, PRs</text>
+
+  <!-- Core -->
+  <rect class="core" x="382" y="176" width="228" height="112" rx="12"/>
+  <text x="496" y="208" text-anchor="middle" class="lbl-inv">Hermes agent</text>
+  <text x="496" y="230" text-anchor="middle" class="sub-inv">one process · one memory</text>
+  <text x="496" y="250" text-anchor="middle" class="sub-inv">skills · sessions · credentials</text>
+  <text x="496" y="270" text-anchor="middle" class="sub-inv">LLM + tools</text>
+
+  <!-- Deliveries -->
+  <rect class="box" x="700" y="176" width="212" height="112" rx="10"/>
+  <text x="720" y="206" class="lbl">Deliveries</text>
+  <text x="720" y="228" class="sub">chat replies</text>
+  <text x="720" y="246" class="sub">channel posts</text>
+  <text x="720" y="264" class="sub">branches and pull requests</text>
+
+  <!-- Cron -->
+  <rect class="box" x="382" y="356" width="228" height="76" rx="10"/>
+  <text x="496" y="384" text-anchor="middle" class="lbl">Cron scheduler</text>
+  <text x="496" y="404" text-anchor="middle" class="sub">wakes the same agent on a timetable</text>
+  <text x="496" y="420" text-anchor="middle" class="sub">+ 5-minute watchdog fallback</text>
+
+  <!-- Flows: doors to core (curved) -->
+  <path class="flow-bi" d="M 262 103 C 320 103 330 200 380 216"/>
+  <path class="flow-bi" d="M 262 243 C 310 243 330 236 380 236"/>
+  <path class="flow-bi" d="M 262 383 C 320 383 330 276 380 258"/>
+
+  <!-- Core to deliveries -->
+  <path class="flow" d="M 612 232 L 696 232"/>
+
+  <!-- Cron to core -->
+  <path class="flow" d="M 496 354 L 496 292"/>
+
+  <text x="480" y="447" text-anchor="middle" class="sub" fill="#94a3b8">Every door shares the same state — memory, skills and archives are learned once and reused everywhere</text>
+</svg>

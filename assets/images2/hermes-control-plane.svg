@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" role="img" aria-label="Control plane architecture: a command flows from Telegram through the gateway and guardrails into the agent loop and tool surface, with an approval gate that round-trips back to the user, and a cron scheduler that feeds the same agent loop">
+  <defs>
+    <marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#94a3b8"/>
+    </marker>
+    <marker id="a2w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#b45309"/>
+    </marker>
+    <style>
+      .box  { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.5; }
+      .warn { fill: #fffbeb; stroke: #fcd34d; stroke-width: 1.5; }
+      .core { fill: #0f172a; stroke: #0f172a; stroke-width: 1.5; }
+      .lbl  { font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 600; fill: #0f172a; }
+      .lbl-inv { font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 600; fill: #ffffff; }
+      .sub  { font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 11.5px; fill: #64748b; }
+      .sub-inv { font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 11.5px; fill: #94a3b8; }
+      .sub-warn { font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 11.5px; fill: #92400e; }
+      .title { font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 16px; font-weight: 600; fill: #0f172a; }
+      .flow { stroke: #94a3b8; stroke-width: 1.5; fill: none; marker-end: url(#a2); }
+      .flow-warn { stroke: #b45309; stroke-width: 1.5; fill: none; stroke-dasharray: 5 4; marker-end: url(#a2w); }
+      .notebox { fill: #f1f5f9; stroke: #e2e8f0; stroke-width: 1; }
+    </style>
+  </defs>
+
+  <rect width="960" height="600" fill="#ffffff"/>
+  <text x="480" y="34" text-anchor="middle" class="title">Control plane: how a command actually executes</text>
+
+  <!-- 1. Telegram -->
+  <rect class="box" x="350" y="60" width="260" height="62" rx="10"/>
+  <circle cx="374" cy="82" r="5" fill="#229ED9"/>
+  <text x="390" y="87" class="lbl">Telegram</text>
+  <text x="372" y="108" class="sub">you type plain language, from anywhere</text>
+
+  <!-- 2. Gateway -->
+  <rect class="box" x="350" y="164" width="260" height="62" rx="10"/>
+  <text x="480" y="190" text-anchor="middle" class="lbl">Gateway</text>
+  <text x="480" y="210" text-anchor="middle" class="sub">platform adapter · auth · session routing</text>
+
+  <!-- 3. Guardrails -->
+  <rect class="warn" x="312" y="268" width="336" height="76" rx="10"/>
+  <text x="480" y="294" text-anchor="middle" class="lbl">Guardrails</text>
+  <text x="480" y="314" text-anchor="middle" class="sub-warn">approval gate · secret stripping · redaction</text>
+  <text x="480" y="332" text-anchor="middle" class="sub-warn">dangerous commands stop here and wait</text>
+
+  <!-- 4. Agent loop -->
+  <rect class="core" x="350" y="386" width="260" height="62" rx="10"/>
+  <text x="480" y="412" text-anchor="middle" class="lbl-inv">Agent loop</text>
+  <text x="480" y="432" text-anchor="middle" class="sub-inv">LLM plans &#8596; tools return results</text>
+
+  <!-- 5. Tool surface -->
+  <rect class="box" x="330" y="490" width="300" height="58" rx="10"/>
+  <text x="480" y="514" text-anchor="middle" class="lbl">Tool surface</text>
+  <text x="480" y="534" text-anchor="middle" class="sub">shell · files · web · github · image</text>
+
+  <!-- vertical flows -->
+  <path class="flow" d="M 480 122 L 480 160"/>
+  <path class="flow" d="M 480 226 L 480 264"/>
+  <path class="flow" d="M 480 344 L 480 382"/>
+  <path class="flow" d="M 480 448 L 480 486"/>
+
+  <!-- cron feeding the loop -->
+  <rect class="box" x="686" y="386" width="238" height="62" rx="10"/>
+  <text x="706" y="412" class="lbl">Cron scheduler</text>
+  <text x="706" y="432" class="sub">wakes the loop on a schedule</text>
+  <path class="flow" d="M 682 417 L 614 417"/>
+
+  <!-- approval round-trip -->
+  <path class="flow-warn" d="M 312 306 L 196 306 L 196 91 L 346 91"/>
+  <text x="182" y="200" class="sub-warn" text-anchor="middle" transform="rotate(-90 182 200)">approval prompt &#8594; you tap approve or deny</text>
+
+  <!-- side note -->
+  <rect class="notebox" x="716" y="60" width="208" height="146" rx="8"/>
+  <text x="732" y="84" class="lbl">Why the gate exists</text>
+  <text x="732" y="106" class="sub">An agent with shell access</text>
+  <text x="732" y="122" class="sub">is an agent that can delete</text>
+  <text x="732" y="138" class="sub">your infrastructure. The</text>
+  <text x="732" y="154" class="sub">prompt is the seatbelt —</text>
+  <text x="732" y="170" class="sub">it drafts, you approve,</text>
+  <text x="732" y="186" class="sub">it executes.</text>
+
+  <text x="480" y="580" text-anchor="middle" class="sub" fill="#94a3b8">The same path serves every surface — only the output contract changes</text>
+</svg>

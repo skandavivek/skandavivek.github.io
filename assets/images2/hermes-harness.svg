@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img" aria-label="Harness architecture as six layers: guardrails, context, tools, agent loop, scheduler and persistence, with the model as a small swappable component inside the agent loop">
+  <defs>
+    <style>
+      .band  { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.5; }
+      .band-core { fill: #0f172a; stroke: #0f172a; stroke-width: 1.5; }
+      .chip  { fill: #ffffff; stroke: #94a3b8; stroke-width: 1; }
+      .lbl   { font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 13.5px; font-weight: 600; fill: #0f172a; }
+      .lbl-inv { font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 13.5px; font-weight: 600; fill: #ffffff; }
+      .sub   { font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 11.5px; fill: #64748b; }
+      .sub-inv { font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 11.5px; fill: #94a3b8; }
+      .chip-t { font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 10.5px; font-weight: 600; fill: #0f172a; }
+      .title { font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 16px; font-weight: 600; fill: #0f172a; }
+      .num   { font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 700; fill: #94a3b8; }
+      .brace { stroke: #cbd5e1; stroke-width: 1.5; fill: none; }
+      .vlabel { font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 600; fill: #94a3b8; letter-spacing: 2px; }
+    </style>
+  </defs>
+
+  <rect width="960" height="640" fill="#ffffff"/>
+  <text x="480" y="34" text-anchor="middle" class="title">The harness: everything around the model</text>
+
+  <!-- left brace -->
+  <path class="brace" d="M 116 96 L 102 96 L 102 512 L 116 512"/>
+  <text x="88" y="304" class="vlabel" text-anchor="middle" transform="rotate(-90 88 304)">HARNESS</text>
+
+  <!-- 1 Guardrails -->
+  <rect class="band" x="140" y="80" width="780" height="60" rx="9"/>
+  <text x="160" y="104" class="num">01</text>
+  <text x="184" y="105" class="lbl">Guardrails</text>
+  <text x="184" y="124" class="sub">approval gates for dangerous ops · secret stripping from subprocesses · redaction of keys in output</text>
+
+  <!-- 2 Context -->
+  <rect class="band" x="140" y="156" width="780" height="60" rx="9"/>
+  <text x="160" y="180" class="num">02</text>
+  <text x="184" y="181" class="lbl">Context</text>
+  <text x="184" y="200" class="sub">skills as markdown procedures · persistent memory · session history · project files</text>
+
+  <!-- 3 Tools -->
+  <rect class="band" x="140" y="232" width="780" height="60" rx="9"/>
+  <text x="160" y="256" class="num">03</text>
+  <text x="184" y="257" class="lbl">Tools</text>
+  <text x="184" y="276" class="sub">shell · files · web search and extraction · github · image generation · scheduled jobs</text>
+
+  <!-- 4 Agent loop (core) -->
+  <rect class="band-core" x="140" y="308" width="780" height="78" rx="9"/>
+  <text x="160" y="334" class="num" fill="#64748b">04</text>
+  <text x="184" y="335" class="lbl-inv">Agent loop</text>
+  <text x="184" y="354" class="sub-inv">plan &#8594; call a tool &#8594; observe the result &#8594; repeat until the task is done</text>
+  <!-- model chip inside the loop -->
+  <rect class="chip" x="672" y="326" width="224" height="42" rx="7"/>
+  <text x="688" y="345" class="chip-t">MODEL</text>
+  <text x="688" y="360" class="sub">config, not a rewrite</text>
+
+  <!-- 5 Scheduler -->
+  <rect class="band" x="140" y="402" width="780" height="60" rx="9"/>
+  <text x="160" y="426" class="num">05</text>
+  <text x="184" y="427" class="lbl">Scheduler</text>
+  <text x="184" y="446" class="sub">cron jobs on a timetable · watchdog that re-fires a missed tick · per-job model pinning</text>
+
+  <!-- 6 Persistence -->
+  <rect class="band" x="140" y="478" width="780" height="60" rx="9"/>
+  <text x="160" y="502" class="num">06</text>
+  <text x="184" y="503" class="lbl">Persistence</text>
+  <text x="184" y="522" class="sub">one mounted directory: config · credentials · memories · skills · cron definitions · output archives</text>
+
+  <text x="480" y="576" text-anchor="middle" class="sub" fill="#94a3b8">The model is one component. Layers 01&#8211;03 and 05&#8211;06 are where reliability actually comes from.</text>
+  <text x="480" y="600" text-anchor="middle" class="sub" fill="#94a3b8">That is also why swapping the LLM is a config change, not a rewrite.</text>
+</svg>

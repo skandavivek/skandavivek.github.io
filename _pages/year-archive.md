@@ -6,9 +6,7 @@ author_profile: true
 comments: true
 ---
 
-Welcome! Please show your support by joining this free newsletter :blush:!
-
-{% include substack-signup.html %}
+{% include substack-signup.html lead="Welcome! Please show your support by joining this free newsletter" %}
 
 
 

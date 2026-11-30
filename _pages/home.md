@@ -39,6 +39,4 @@ feature_row:
 {% include feature_row id="intro" type="center" %}
 {% include feature_row %}
 
-Stay in the loop on GenAI in production:
-
-{% include substack-signup.html %}
+{% include substack-signup.html lead="Stay in the loop on GenAI in production" %}

@@ -1,5 +1,7 @@
-<!-- Reusable Substack signup card. Do NOT reference a Liquid include tag in this
-     comment: Liquid executes tags even inside HTML comments, which recurses. -->
+<!-- Reusable Substack signup card. Optional param: lead="text shown above the card" -->
+{%- if include.lead -%}
+<p class="substack-signup-lead">{{ include.lead }}</p>
+{%- endif -%}
 <div class="substack-signup">
   <iframe
     src="https://skandavivek.substack.com/embed"
@@ -13,9 +15,18 @@
 </div>
 
 <style>
+  .substack-signup-lead {
+    max-width: 480px;
+    margin: 0 auto 0.6em;
+    padding: 0;
+    text-align: center;
+    font-size: 1.05em;
+    font-weight: 600;
+    line-height: 1.4;
+  }
   .substack-signup {
     max-width: 480px;
-    margin: 1.5em auto;
+    margin: 0 auto 1.5em;
     border-radius: 10px;
     overflow: hidden;
     background: #fff;

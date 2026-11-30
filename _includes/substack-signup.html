@@ -1,0 +1,33 @@
+{# Reusable Substack signup card. Usage: {% include substack-signup.html %} #}
+<div class="substack-signup">
+  <iframe
+    src="https://skandavivek.substack.com/embed"
+    title="Subscribe to Real-World AI on Substack"
+    width="480"
+    height="320"
+    style="border:0; background:white;"
+    frameborder="0"
+    scrolling="no"
+    loading="lazy"></iframe>
+</div>
+
+<style>
+  .substack-signup {
+    max-width: 480px;
+    margin: 1.5em auto;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.06);
+  }
+  .substack-signup iframe {
+    display: block;
+    width: 100%;
+    height: 320px;
+    border: 0;
+  }
+  @media (max-width: 520px) {
+    .substack-signup { border-radius: 8px; }
+    .substack-signup iframe { height: 340px; }
+  }
+</style>

@@ -82,7 +82,7 @@ A check also changes what you can measure. Two systems can land on the same scor
 
 I would budget the check as a line, not an afterthought. In Google's numbers it is eight cents a session. In Replit's it was a second agent swarm and a Lean proof wired into CI.
 
-Then expect the return in operational lines rather than in headcount — support tickets down 45%, revert rate down 55%, a session opening in 545 ms instead of 860. None of those numbers would appear on a model bill, and none of them came from a better model.
+Then expect the return in operational lines rather than in headcount — support tickets down 45%, revert rate down 55%, a session opening in 545 ms instead of 860.
 
 ## If this is the work in front of you
 

@@ -80,7 +80,7 @@ A check also changes what you can measure. Two systems can land on the same scor
 
 ## What this means if you run agents
 
-I would budget the check as a line, not an afterthought. In Google's numbers it is eight cents a session. In Replit's it was a second agent swarm and a Lean proof wired into CI. The expensive part is not running the check but having anything checkable: a benchmark that can distinguish a correct balance from a correct charge, a metric a user would recognise, a specification short enough to state and precise enough to prove.
+I would budget the check as a line, not an afterthought. In Google's numbers it is eight cents a session. In Replit's it was a second agent swarm and a Lean proof wired into CI.
 
 Then expect the return in operational lines rather than in headcount — support tickets down 45%, revert rate down 55%, a session opening in 545 ms instead of 860. None of those numbers would appear on a model bill, and none of them came from a better model.
 

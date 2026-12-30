@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 600" width="940" height="600" role="img" aria-label="The performance loop at Perplexity: an engineer picks the user-facing metric; a Teammate agent builds a replay harness and measures the noise floor, tests one change at a time against the same workload, and every weekday morning compares yesterday with the same weekday a week earlier, walks merged pull requests, reproduces a suspected regression and opens a draft PR. An engineer reviews and ships behind a flag.">
+  <defs>
+    <style>
+      .card  { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.5; }
+      .title { font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 16px; font-weight: 600; fill: #0f172a; }
+      .s     { font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 10.5px; fill: #64748b; }
+      .h     { font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 12.5px; font-weight: 700; fill: #0f172a; }
+      .m     { font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 10.5px; fill: #475569; }
+      .mw    { font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 10.5px; fill: #b45309; }
+      .chipE { fill: #1d4ed8; }
+      .chipT { fill: #b45309; }
+      .ci    { font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 9.5px; font-weight: 700; fill: #ffffff; letter-spacing: 0.8px; }
+      .arrow { stroke: #94a3b8; stroke-width: 1.6; fill: none; }
+      .dash  { stroke: #b45309; stroke-width: 1.4; fill: none; stroke-dasharray: 5 4; }
+      .stat  { fill: #ffffff; stroke: #e2e8f0; stroke-width: 1; }
+      .big   { font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 700; fill: #0f172a; }
+    </style>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#94a3b8"/>
+    </marker>
+    <marker id="ahw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#b45309"/>
+    </marker>
+  </defs>
+
+  <rect width="940" height="600" fill="#ffffff"/>
+  <text x="470" y="30" text-anchor="middle" class="title">The performance loop: the engineer sets the target, the Teammate runs it</text>
+  <text x="470" y="50" text-anchor="middle" class="s">A Teammate is an agent with a persistent workspace — terminal, codebase checkout, a real browser,</text>
+  <text x="470" y="66" text-anchor="middle" class="s">Snowflake, Datadog, GitHub and Slack — and memory across weeks of experiments</text>
+
+  <!-- card 1 -->
+  <rect class="card" x="20" y="90" width="205" height="132" rx="9"/>
+  <rect class="chipE" x="34" y="102" width="76" height="17" rx="4"/>
+  <text x="72" y="114" text-anchor="middle" class="ci">ENGINEER</text>
+  <text x="34" y="144" class="h">Choose the metric</text>
+  <text x="34" y="164" class="m">a user would recognise:</text>
+  <text x="34" y="180" class="m">thread-loaded,</text>
+  <text x="34" y="196" class="m">thread-blocking</text>
+
+  <!-- card 2 -->
+  <rect class="card" x="245" y="90" width="205" height="132" rx="9"/>
+  <rect class="chipT" x="259" y="102" width="80" height="17" rx="4"/>
+  <text x="299" y="114" text-anchor="middle" class="ci">TEAMMATE</text>
+  <text x="259" y="144" class="h">Build the harness</text>
+  <text x="259" y="164" class="m">replay the slow session,</text>
+  <text x="259" y="180" class="m">set the baseline and the</text>
+  <text x="259" y="196" class="m">run-to-run noise floor</text>
+
+  <!-- card 3 -->
+  <rect class="card" x="470" y="90" width="205" height="132" rx="9"/>
+  <rect class="chipT" x="484" y="102" width="80" height="17" rx="4"/>
+  <text x="524" y="114" text-anchor="middle" class="ci">TEAMMATE</text>
+  <text x="484" y="144" class="h">One change at a time</text>
+  <text x="484" y="164" class="m">same workload: did the</text>
+  <text x="484" y="180" class="m">metric move, and is the</text>
+  <text x="484" y="196" class="m">output identical?</text>
+
+  <!-- card 4 -->
+  <rect class="card" x="695" y="90" width="225" height="132" rx="9"/>
+  <rect class="chipE" x="709" y="102" width="76" height="17" rx="4"/>
+  <text x="747" y="114" text-anchor="middle" class="ci">ENGINEER</text>
+  <text x="709" y="144" class="h">Review and ship</text>
+  <text x="709" y="164" class="m">behind a feature flag,</text>
+  <text x="709" y="180" class="m">then a held-out</text>
+  <text x="709" y="196" class="m">feature-flag experiment</text>
+
+  <line class="arrow" x1="225" y1="156" x2="241" y2="156" marker-end="url(#ah)"/>
+  <line class="arrow" x1="450" y1="156" x2="466" y2="156" marker-end="url(#ah)"/>
+  <line class="arrow" x1="675" y1="156" x2="691" y2="156" marker-end="url(#ah)"/>
+
+  <!-- card 5: daily monitor -->
+  <rect class="card" x="245" y="262" width="520" height="112" rx="9"/>
+  <rect class="chipT" x="259" y="274" width="80" height="17" rx="4"/>
+  <text x="299" y="286" text-anchor="middle" class="ci">TEAMMATE</text>
+  <text x="259" y="314" class="h">Every weekday morning</text>
+  <text x="259" y="332" class="m">pulls yesterday's numbers for signed-in users against the same weekday a week earlier ·</text>
+  <text x="259" y="348" class="m">walks the pull requests merged in that window · reproduces a suspected regression in the</text>
+  <text x="259" y="364" class="m">harness · opens a draft PR with before-and-after figures</text>
+
+  <!-- arrow from card 4 down to daily monitor -->
+  <path class="arrow" d="M 807 222 L 807 242 L 765 242 L 765 258" marker-end="url(#ah)"/>
+
+  <!-- regression back into the harness -->
+  <path class="dash" d="M 245 350 L 120 350 L 120 248 L 347 248 L 347 226" marker-end="url(#ahw)"/>
+  <text x="130" y="292" class="mw">regression →</text>
+  <text x="130" y="306" class="mw">new reproduction</text>
+  <text x="130" y="320" class="mw">in the harness</text>
+
+  <!-- stats -->
+  <rect class="stat" x="20" y="412" width="295" height="72" rx="8"/>
+  <text x="36" y="442" class="big">1.34 s → 1.14 s</text>
+  <text x="36" y="462" class="m">median session load, web, signed in</text>
+  <text x="36" y="476" class="m">since early September</text>
+
+  <rect class="stat" x="322" y="412" width="295" height="72" rx="8"/>
+  <text x="338" y="442" class="big">860 ms → 545 ms</text>
+  <text x="338" y="462" class="m">median in-app navigation</text>
+  <text x="338" y="476" class="m">— 37% lower</text>
+
+  <rect class="stat" x="624" y="412" width="296" height="72" rx="8"/>
+  <text x="640" y="442" class="big">3.35 s → 2.65 s</text>
+  <text x="640" y="462" class="m">p95 session-blocking</text>
+  <text x="640" y="476" class="m">— 21% lower</text>
+
+  <text x="470" y="528" text-anchor="middle" class="s">A rejected change loops back to step 3. On iOS, a long-session simulator test cut median tap-to-position from 4.68 s to 1.28 s.</text>
+  <text x="470" y="556" text-anchor="middle" class="s">Source: Perplexity, “How Perplexity made sessions faster”</text>
+</svg>

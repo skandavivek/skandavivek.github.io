@@ -48,7 +48,9 @@ Google DeepMind put a price on the same kind of check. Its [security oversight a
   <figcaption>Rules decide first, the model is asked last — and the version that can be afforded on every call is also the one that catches more.</figcaption>
 </figure>
 
-Cheap here is a design decision rather than a discount. Deterministic code owns the control flow and the verdicts; the model is consulted only for the ambiguous remainder, which is also why the slow tail stays short (a 12.4 second p99 against a one millisecond median). A monitor that calls a model on every request is paying roughly the $0.0040 the paper prices an LLM-checked call at rather than its $0.0014 blended average, and in the same paper's direct red-team results the LLM-only classifier returned 76.9% normalised attack success against 19.2% for the rule-first hybrid. Whatever is being checked, the version that can be afforded on every call is the one where rules decide first and the model is asked last.
+Cheap here is a design decision rather than a discount. Deterministic code owns the control flow and the verdicts, and the model is asked only about what the rules could not settle: 1.43% of calls were flagged for review. That division is also why the slow tail stays short — a 12.4 second p99 against a one millisecond median — because only a small share of calls ever queues for a model. A monitor that sent every tool call to a model would pay the $0.0040 the paper prices an LLM-checked call at, not its $0.0014 blended average: about three times as much over 30 million calls in seven days.
+
+The decision each of those calls asks for is one bit — allow this tool call, or block it. On the paper's red-team tests the rule-first version made that call better as well as cheaper: 19.2% of attacks got through, against 76.9% when a model graded every call on its own.
 
 ## A check you can rerun is the one agents can work against
 
